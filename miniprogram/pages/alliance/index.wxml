@@ -1,0 +1,48 @@
+<view class="container safe-bottom">
+  <view class="card hero">
+    <view class="kicker">打卡有惊喜</view>
+    <view class="days"><text class="muted">已连续</text><text class="days-strong">5</text><text class="muted">天</text></view>
+    <view class="next muted">再 2 天 → 解锁「+1 个月免费」</view>
+
+    <view class="checkin-row">
+      <view class="dot done" wx:for="{{days}}" wx:key="id">{{item.label}}</view>
+    </view>
+
+    <view style="margin-top: 18rpx;">
+      <view class="btn btn-primary" bindtap="onCheckin">立即打卡领 token</view>
+    </view>
+  </view>
+
+  <view class="card strip">
+    <view>
+      <view class="strip-title">今日打卡可领 20 token</view>
+      <view class="strip-desc muted">用于孩子 AI 问答、翻译和主题活动互动。</view>
+    </view>
+    <view class="strip-value">+20</view>
+  </view>
+
+  <view class="section-title">同盟活动主题</view>
+  <view class="card">
+    <view class="cell">
+      <view class="cell-left">
+        <view class="cell-title">本周孩子问了什么好问题？</view>
+        <view class="cell-desc">家长晒出一条高质量提问，沉淀选题和案例。</view>
+      </view>
+      <view class="pill">讨论</view>
+    </view>
+    <view class="cell">
+      <view class="cell-left">
+        <view class="cell-title">7 天英语跟读挑战</view>
+        <view class="cell-desc">每日打卡跟读，完成后发放 token 和成长徽章。</view>
+      </view>
+      <view class="pill">邀请</view>
+    </view>
+    <view class="cell">
+      <view class="cell-left">
+        <view class="cell-title">老带新体验官招募</view>
+        <view class="cell-desc">邀请新家庭绑定设备，双方获得 token 奖励。</view>
+      </view>
+      <view class="pill">参与</view>
+    </view>
+  </view>
+</view>

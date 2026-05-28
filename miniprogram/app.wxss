@@ -1,0 +1,144 @@
+page {
+  background: #F7F8FA;
+  color: #1D2129;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Design tokens (closer to WeChat mini-program / WeUI feel) */
+:root, page {
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --text: #1D2129;
+  --text-secondary: #4E5969;
+  --text-tertiary: #86909C;
+  --line: rgba(0, 0, 0, 0.08);
+  --brand: #07C160;
+  --brand-pressed: #06AD56;
+  --warn: #FA5151;
+  --radius-lg: 16rpx;
+  --radius-xl: 24rpx;
+  --shadow: 0 16rpx 40rpx rgba(0, 0, 0, 0.06);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.container {
+  padding: 24rpx;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card + .card {
+  margin-top: 20rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  line-height: 40rpx;
+  font-weight: 700;
+  color: var(--text);
+  margin: 24rpx 0 12rpx;
+}
+
+.muted {
+  color: var(--text-tertiary);
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+
+.btn-primary:active {
+  background: var(--brand-pressed);
+}
+
+.btn-secondary {
+  background: rgba(7, 193, 96, 0.10);
+  color: var(--brand);
+}
+
+.btn-secondary:active {
+  background: rgba(7, 193, 96, 0.18);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+}
+
+.cell + .cell {
+  border-top: 1rpx solid var(--line);
+}
+
+.cell-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cell-desc {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 44rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  background: rgba(0,0,0,0.04);
+}
+
+.tag-brand {
+  color: var(--brand);
+  background: rgba(7, 193, 96, 0.12);
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.stat {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.stat-value {
+  font-size: 44rpx;
+  line-height: 52rpx;
+  font-weight: 800;
+}
+
+.stat-label {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+}

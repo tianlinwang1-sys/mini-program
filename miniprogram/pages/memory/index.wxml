@@ -1,0 +1,10 @@
+<view class="container safe-bottom">
+  <view class="card">
+    <view class="cell">
+      <view>
+        <view class="cell-title">记忆信息</view>
+        <view class="cell-desc">此页为占位，后续接入真实数据。</view>
+      </view>
+    </view>
+  </view>
+</view>

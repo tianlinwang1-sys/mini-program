@@ -1,0 +1,122 @@
+<view class="report-page safe-bottom">
+  <view class="nav-fixed">
+    <view class="nav-status" style="height: {{statusBarHeight}}px;"></view>
+    <view class="nav-bar" style="height: {{navBarHeight}}px;">
+      <view class="nav-title">兴趣词云</view>
+    </view>
+  </view>
+  <view class="nav-placeholder" style="height: {{navTotalHeight}}px;"></view>
+
+  <view class="cloud-panel">
+    <view class="word-cloud" id="wordCloud">
+      <view class="cloud-spark spark-one"></view>
+      <view class="cloud-spark spark-two"></view>
+      <view
+        class="cloud-word {{item.driftClass}}"
+        wx:for="{{cloudWords}}"
+        wx:key="text"
+        bindtap="onTapCloudWord"
+        data-index="{{index}}"
+        style="left: {{item.leftRpx}}rpx; top: {{item.topRpx}}rpx; font-size: {{item.fontSizeRpx}}rpx; color: {{item.color}}; animation-duration: {{item.animationDuration}}ms; animation-delay: {{item.animationDelay}}ms;"
+      >
+        <text class="cloud-word-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="container content-container">
+
+  <view class="section-head">
+    <view>
+      <view class="section-title">新词汇</view>
+    </view>
+  </view>
+  <view class="card new-interest">
+    <view class="new-tags">
+      <button
+        class="new-tag {{item.tone}} {{activeNewKey === item.key ? 'active' : ''}}"
+        wx:for="{{newInterests}}"
+        wx:key="key"
+        bindtap="onSelectNewInterest"
+        data-key="{{item.key}}"
+        hover-class="none"
+      >
+        <text class="new-badge">NEW</text>
+        <text class="new-name">{{item.name}}</text>
+      </button>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="dialog">
+      <view class="dialog-title">{{activeNew.title}}</view>
+      <view class="dialog-desc muted">{{activeNew.desc}}</view>
+      <view class="dialog-quote">“{{activeNew.quote}}”</view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view>
+      <view class="section-title">行为分析</view>
+      <view class="section-sub muted">基于问答频次和使用时段</view>
+    </view>
+  </view>
+  <view class="card behavior">
+    <view class="insight">
+      <view class="insight-text">{{behaviorSummary}}</view>
+    </view>
+
+    <view class="metric" wx:for="{{behaviorMetrics}}" wx:key="label">
+      <view class="metric-label">{{item.label}}</view>
+      <progress
+        class="metric-progress"
+        percent="{{item.value}}"
+        stroke-width="8"
+        border-radius="999"
+        activeColor="rgba(107, 104, 255, 0.90)"
+        backgroundColor="rgba(0,0,0,0.06)"
+        active
+      />
+      <view class="metric-value">{{item.value}}</view>
+    </view>
+  </view>
+  </view>
+
+  <view wx:if="{{showShareCard}}" class="share-mask" catchtap="closeShareCard">
+    <view class="share-shell" catchtap="noop">
+      <view class="share-card">
+        <view class="share-kicker">{{activeShareCard.word}} 兴趣卡片</view>
+        <view class="share-mark">“</view>
+        <view class="share-question">{{activeShareCard.question}}</view>
+
+        <view class="share-reason-label">分享理由</view>
+        <view class="share-reason">{{activeShareCard.reason}}</view>
+
+        <view class="share-bottom">
+          <view class="share-qr" aria-label="二维码">
+            <image wx:if="{{activeShareCard.qrImage}}" class="share-qr-image" src="{{activeShareCard.qrImage}}" mode="aspectFill" />
+            <block wx:else>
+              <view
+                class="qr-cell"
+                wx:for="{{qrCells}}"
+                wx:key="key"
+                style="left: {{item.left}}rpx; top: {{item.top}}rpx;"
+              ></view>
+            </block>
+          </view>
+          <view class="share-brand">
+            <view class="share-brand-name">{{brandName}} AI 问学卡</view>
+            <view class="share-brand-desc">扫码了解孩子的好奇心 ✦</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="share-actions">
+        <button class="share-action" hover-class="none" bindtap="saveShareCard">保存图片</button>
+        <button class="share-action primary" hover-class="none" open-type="share">分享</button>
+      </view>
+    </view>
+  </view>
+
+  <canvas id="shareCanvas" type="2d" class="share-canvas"></canvas>
+</view>

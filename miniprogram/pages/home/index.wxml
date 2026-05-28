@@ -1,0 +1,129 @@
+<view class="home-page safe-bottom">
+  <view class="home-shell">
+    <view class="home-nav-spacer" style="height: {{navTotalHeight}}px;"></view>
+
+    <view class="brief-head">
+      <view class="avatar-wrap">
+        <image class="brand-logo" src="/assets/brand-logo.png" mode="aspectFit" aria-label="品牌 Logo" />
+      </view>
+      <view class="brief-title-row">
+        <text class="brief-title">今日简报</text>
+        <text class="live-dot"></text>
+      </view>
+    </view>
+
+    <view class="brief-desc">今天围绕宇宙、恐龙和生活数学持续追问，科学探索热度最高。</view>
+
+    <view class="summary-card">
+      <view class="metric-grid">
+        <view class="metric-card">
+          <view class="metric-value">15</view>
+          <view class="metric-label">今日提问</view>
+        </view>
+        <view class="metric-card">
+          <view class="metric-value">8</view>
+          <view class="metric-label">科学探索</view>
+        </view>
+        <view class="metric-card">
+          <view class="metric-value">4</view>
+          <view class="metric-label">生活数学</view>
+        </view>
+      </view>
+      <view class="focus-note">
+        <text class="focus-label">重点关注：</text>
+        <text class="focus-hot">黑洞</text>
+        <text> 和 </text>
+        <text class="focus-hot">恐龙灭绝</text>
+        <text> 出现连续追问，适合晚上接着聊一个开放问题。</text>
+      </view>
+    </view>
+
+    <view class="section-head topic-head">
+      <view class="section-title">今日推荐话题</view>
+      <button class="mini-btn icon-only" bindtap="onRefreshTopics" aria-label="换一批">
+        <text class="mini-btn-icon" aria-hidden="true">↻</text>
+      </button>
+    </view>
+
+    <swiper
+      class="topic-swiper"
+      current="{{activeTopicIndex}}"
+      bindchange="onTopicSlide"
+      indicator-dots="{{false}}"
+      circular="{{true}}"
+      duration="280"
+    >
+      <swiper-item wx:for="{{topics}}" wx:for-index="topicIndex" wx:key="title">
+        <view class="topic-card">
+          <view class="topic-top tone-{{item.tone}}">
+            <view class="topic-index">{{topicIndex + 1}} / {{topics.length}}</view>
+            <view class="topic-title">{{item.title}}</view>
+            <view class="topic-art">
+              <view class="topic-planet"></view>
+              <view class="topic-bone"></view>
+            </view>
+          </view>
+
+          <view class="question-block">
+            <view class="question-item" wx:for="{{item.questions}}" wx:for-item="question" wx:for-index="questionIndex" wx:key="*this">
+              <view class="question-index">{{questionIndex + 1}}</view>
+              <view class="question-text">{{question}}</view>
+            </view>
+          </view>
+
+          <view class="topic-footer">
+            <view class="topic-dots" aria-hidden="true">
+              <view
+                wx:for="{{topics}}"
+                wx:for-index="dotIndex"
+                wx:key="title"
+                class="topic-dot {{dotIndex == activeTopicIndex ? 'active' : ''}}"
+              ></view>
+            </view>
+            <view class="topic-actions">
+              <button class="icon-btn icon-only" bindtap="onLike" data-index="{{topicIndex}}" aria-label="喜欢">
+                <text aria-hidden="true">♡</text>
+              </button>
+              <button class="icon-btn danger icon-only" bindtap="onDislike" data-index="{{topicIndex}}" aria-label="不喜欢">
+                <text aria-hidden="true">×</text>
+              </button>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <view class="section-title task-title">推荐任务</view>
+    <view class="activity-card" bindtap="onOpenTaskDetail" role="button" aria-label="查看推荐任务相关会话详情">
+      <view class="activity-main">
+        <view class="activity-title">去自然博物馆看化石展</view>
+        <view class="activity-meta">孩子连续追问恐龙、化石和陨石，可以把“为什么灭绝”变成一次实地观察。</view>
+      </view>
+      <view class="activity-action">›</view>
+      <view class="activity-link">查看相关会话详情</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showTaskDetail}}" class="detail-mask" bindtap="onCloseTaskDetail">
+    <view class="detail-sheet" catchtap="noop">
+      <view class="detail-head">
+        <view>
+          <view class="detail-title">相关会话详情</view>
+          <view class="detail-sub muted">自然博物馆 · 恐龙化石主题展</view>
+        </view>
+        <button class="detail-close icon-only" bindtap="onCloseTaskDetail" aria-label="关闭">
+          <text aria-hidden="true">×</text>
+        </button>
+      </view>
+      <view class="conversation-list">
+        <view class="conversation-item" wx:for="{{taskConversationHistory}}" wx:key="title">
+          <view class="conversation-time">{{item.time}}</view>
+          <view class="conversation-main">
+            <view class="conversation-title">{{item.title}}</view>
+            <view class="conversation-desc muted">{{item.desc}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

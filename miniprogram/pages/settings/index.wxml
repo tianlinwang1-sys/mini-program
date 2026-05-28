@@ -1,0 +1,10 @@
+<view class="container safe-bottom">
+  <view class="card">
+    <view class="cell">
+      <view>
+        <view class="cell-title">设置</view>
+        <view class="cell-desc">此页为占位，后续接入真实配置。</view>
+      </view>
+    </view>
+  </view>
+</view>

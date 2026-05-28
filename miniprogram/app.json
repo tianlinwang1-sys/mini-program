@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/splash/index",
+    "pages/home/index",
+    "pages/report/index",
+    "pages/alliance/index",
+    "pages/manage/index",
+    "pages/conversations/index",
+    "pages/memory/index",
+    "pages/devices/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "AI问学卡家长端",
+    "navigationStyle": "default",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F8FA",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#07C160",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/report/index",
+        "text": "报告"
+      },
+      {
+        "pagePath": "pages/conversations/index",
+        "text": "问题"
+      },
+      {
+        "pagePath": "pages/manage/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

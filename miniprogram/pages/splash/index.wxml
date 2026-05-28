@@ -1,0 +1,28 @@
+<view class="splash-page safe-bottom">
+  <view class="pattern-layer" aria-hidden="true">
+    <view class="pattern-mark pattern-left-top">
+      <view class="pattern-eye eye-a"></view>
+      <view class="pattern-eye eye-b"></view>
+    </view>
+    <view class="pattern-mark pattern-right-mid">
+      <view class="pattern-eye eye-a"></view>
+      <view class="pattern-eye eye-b"></view>
+    </view>
+    <view class="pattern-mark pattern-left-bottom">
+      <view class="pattern-eye eye-a"></view>
+      <view class="pattern-eye eye-b"></view>
+    </view>
+    <view class="mini-mark mini-top"></view>
+    <view class="mini-mark mini-center"></view>
+  </view>
+
+  <view class="copy">
+    <view class="title">智途</view>
+    <view class="subtitle">让每一次硬件使用，都长出下一步行动</view>
+  </view>
+
+  <view class="mascot-stage">
+    <view class="mascot-halo"></view>
+    <image class="mascot" src="/assets/splash-mascot.svg" mode="aspectFit" />
+  </view>
+</view>

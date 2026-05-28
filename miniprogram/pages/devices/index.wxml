@@ -1,0 +1,42 @@
+<view class="devices-page safe-bottom">
+  <view class="container">
+    <view class="device-card">
+      <view class="device-card-head">
+        <view>
+          <view class="device-section-title">设备</view>
+          <view class="device-section-desc">当前绑定设备信息</view>
+        </view>
+        <view class="device-status">已绑定</view>
+      </view>
+
+      <view class="device-visual">
+        <view class="device-screen"></view>
+        <view class="device-dot"></view>
+      </view>
+
+      <view class="device-info">
+        <view class="device-row">
+          <text class="device-label">设备名称</text>
+          <text class="device-value">{{device.name}}</text>
+        </view>
+        <view class="device-row">
+          <text class="device-label">设备型号</text>
+          <text class="device-value">{{device.model}}</text>
+        </view>
+        <view class="device-row">
+          <text class="device-label">固件版本</text>
+          <text class="device-value">{{device.firmware}}</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="add-device-card" bindtap="onAddDevice" aria-label="添加设备">
+      <view class="add-device-icon">+</view>
+      <view class="add-device-main">
+        <view class="add-device-title">添加设备</view>
+        <view class="add-device-desc">打开摄像机扫码扫描设备</view>
+      </view>
+      <view class="add-device-arrow">›</view>
+    </button>
+  </view>
+</view>

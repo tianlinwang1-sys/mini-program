@@ -1,0 +1,163 @@
+.my-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(255, 239, 141, 0.56), transparent 32%),
+    radial-gradient(circle at 88% 4%, rgba(203, 239, 255, 0.92), transparent 38%),
+    linear-gradient(180deg, #FBFEF7 0%, #F4FBF9 48%, #F8FBFA 100%);
+}
+
+.my-shell {
+  min-height: 100vh;
+  padding: 0 32rpx 34rpx;
+  box-sizing: border-box;
+}
+
+.my-nav-spacer {
+  min-height: 134rpx;
+}
+
+.profile-card {
+  position: relative;
+  padding: 28rpx 26rpx;
+  border-radius: 28rpx;
+  background:
+    radial-gradient(circle at 16% 104%, rgba(255, 216, 231, 0.72), transparent 28%),
+    radial-gradient(circle at 86% 36%, rgba(255, 239, 120, 0.42), transparent 26%),
+    rgba(255, 255, 255, 0.74);
+  box-shadow: 0 26rpx 72rpx rgba(48, 72, 86, 0.10);
+  overflow: hidden;
+  backdrop-filter: blur(18rpx);
+}
+
+.profile-glow {
+  position: absolute;
+  right: 42rpx;
+  top: 38rpx;
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+  background: rgba(220, 255, 191, 0.55);
+  filter: blur(8rpx);
+}
+
+.my-user {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.my-avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.52);
+  flex: 0 0 auto;
+}
+
+.my-user-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.my-name {
+  font-size: 36rpx;
+  line-height: 46rpx;
+  font-weight: 900;
+  color: #253044;
+  max-width: 360rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.my-edit {
+  font-size: 28rpx;
+  color: #253044;
+  font-weight: 800;
+}
+
+.my-sub {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  color: #8996AA;
+  font-weight: 750;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.my-login-btn {
+  flex: 0 0 auto;
+  border-radius: 999rpx;
+  border: 3rpx solid rgba(37, 48, 68, 0.56);
+  color: #253044;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 24rpx;
+  font-weight: 900;
+  box-shadow: 0 12rpx 26rpx rgba(46, 65, 86, 0.10);
+}
+
+.my-content {
+  margin-top: 38rpx;
+}
+
+.menu-card {
+  border-radius: 24rpx;
+  box-shadow: 0 22rpx 58rpx rgba(47, 67, 87, 0.08);
+}
+
+.nav-cell {
+  width: auto;
+}
+
+.cell-left {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  min-width: 0;
+}
+
+.cell-ico {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  line-height: 1;
+  flex: 0 0 auto;
+  font-weight: 900;
+}
+
+.device-ico {
+  color: #10C775;
+  background: rgba(28, 216, 126, 0.16);
+}
+
+.setting-ico {
+  color: #4B8DFF;
+  background: rgba(75, 141, 255, 0.13);
+}
+
+.cell-title {
+  color: #253044;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.arrow {
+  font-size: 40rpx;
+  line-height: 40rpx;
+  color: #93A0B3;
+  font-weight: 900;
+}
