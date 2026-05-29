@@ -320,6 +320,7 @@ Page({
     newInterests: NEW_INTERESTS,
     activeNewKey: NEW_INTERESTS[0].key,
     activeNew: NEW_INTERESTS[0],
+    activeNewMotion: 'motion-a',
     showShareCard: false,
     activeShareCard: null,
     shareCardImage: '',
@@ -370,7 +371,8 @@ Page({
     const key = e.currentTarget?.dataset?.key
     const next = NEW_INTERESTS.find((x) => x.key === key)
     if (!next) return
-    this.setData({ activeNewKey: key, activeNew: next })
+    const activeNewMotion = this.data.activeNewMotion === 'motion-a' ? 'motion-b' : 'motion-a'
+    this.setData({ activeNewKey: key, activeNew: next, activeNewMotion })
   },
 
   onTapCloudWord(e) {

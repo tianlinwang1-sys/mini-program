@@ -1,12 +1,21 @@
+const wechatAuth = require('../../utils/wechat-auth')
+
 Page({
   data: {
     navTotalHeight: 88,
+    isLoggingIn: false,
+    isSyncingProfile: false,
+    isSyncingPhone: false,
     user: {
       avatarUrl: '/assets/brand-logo.png',
       nickName: '未登录',
-      subtitle: '点击右侧获取微信头像昵称',
-      isAuthed: false
-    }
+      subtitle: '点击授权登录微信',
+      isAuthed: false,
+      hasProfile: false,
+      hasPhone: false,
+      phoneText: '未绑定手机号'
+    },
+    authStatusText: '未登录'
   },
 
   onLoad() {
@@ -23,34 +32,89 @@ Page({
     this.setData({
       navTotalHeight: statusBarHeight + navBarHeight
     })
+
+    this.refreshUser()
   },
 
-  onGetProfile() {
-    if (!wx.getUserProfile) {
-      wx.showToast({ title: '当前基础库不支持', icon: 'none' })
-      return
-    }
+  onShow() {
+    this.refreshUser()
+  },
 
-    wx.getUserProfile({
-      desc: '用于展示头像和昵称',
-      success: (res) => {
-        const info = res.userInfo || {}
-        this.setData({
-          user: {
-            avatarUrl: info.avatarUrl || this.data.user.avatarUrl,
-            nickName: info.nickName || '微信用户',
-            subtitle: '已登录 · 个人中心',
-            isAuthed: true
-          }
-        })
-      },
-      fail: () => {
-        wx.showToast({ title: '已取消授权', icon: 'none' })
-      }
+  refreshUser() {
+    const user = wechatAuth.getDisplayUser()
+    this.setData({
+      user,
+      authStatusText: user.isAuthed ? '微信登录态已建立' : '未登录'
     })
   },
 
+  onWechatLogin() {
+    this.setData({ isLoggingIn: true })
+
+    wechatAuth.ensureLogin({ force: true })
+      .then(() => {
+        this.refreshUser()
+        wx.showToast({ title: '微信登录成功', icon: 'success' })
+      })
+      .catch((error) => {
+        wx.showModal({
+          title: '微信登录失败',
+          content: error.message || '请检查服务端配置与网络',
+          showCancel: false
+        })
+      })
+      .finally(() => {
+        this.setData({ isLoggingIn: false })
+      })
+  },
+
+  onGetProfile() {
+    this.setData({ isSyncingProfile: true })
+
+    wechatAuth.syncUserProfile({ desc: '用于展示头像和昵称' })
+      .then(() => {
+        this.refreshUser()
+        wx.showToast({ title: '资料已同步', icon: 'success' })
+      })
+      .catch((error) => {
+        wx.showModal({
+          title: '资料授权失败',
+          content: error.message || '请稍后重试',
+          showCancel: false
+        })
+      })
+      .finally(() => {
+        this.setData({ isSyncingProfile: false })
+      })
+  },
+
+  onGetPhoneNumber(event) {
+    this.setData({ isSyncingPhone: true })
+
+    wechatAuth.syncPhoneNumber(event)
+      .then(() => {
+        this.refreshUser()
+        wx.showToast({ title: '手机号已绑定', icon: 'success' })
+      })
+      .catch((error) => {
+        wx.showModal({
+          title: '手机号授权失败',
+          content: error.message || '请确认小程序已完成认证并开通手机号能力',
+          showCancel: false
+        })
+      })
+      .finally(() => {
+        this.setData({ isSyncingPhone: false })
+      })
+  },
+
   onEditProfile() {
-    wx.showToast({ title: '编辑资料（待接入）', icon: 'none' })
+    this.onGetProfile()
+  },
+
+  onLogout() {
+    wechatAuth.clearSession()
+    this.refreshUser()
+    wx.showToast({ title: '已退出本地登录', icon: 'none' })
   }
 })

@@ -44,11 +44,7 @@
   position: relative;
   height: 350rpx;
   padding: 18rpx 18rpx 22rpx;
-  border-radius: 28rpx;
-  background:
-    radial-gradient(circle at 18% 22%, rgba(255, 239, 128, 0.56), transparent 32%),
-    radial-gradient(circle at 86% 28%, rgba(213, 244, 255, 0.66), transparent 38%),
-    rgba(245, 255, 252, 0.82);
+  background: transparent;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -166,15 +162,18 @@
   padding: 22rpx 24rpx 24rpx;
   border-radius: 24rpx;
   box-shadow: 0 22rpx 58rpx rgba(47, 67, 87, 0.08);
+  overflow: visible;
 }
 
 .new-tags {
   display: flex;
   gap: 12rpx;
   flex-wrap: nowrap;
+  align-items: flex-end;
 }
 
 .new-tag {
+  position: relative;
   height: 66rpx;
   padding: 0 12rpx;
   border-radius: 999rpx;
@@ -188,6 +187,8 @@
   box-sizing: border-box;
   flex: 1;
   min-width: 0;
+  transform: translateY(0) scale(1);
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .new-tag::after {
@@ -209,6 +210,23 @@
   opacity: 0.75;
 }
 
+.new-tag.active {
+  transform: translateY(-4rpx) scale(1.02);
+}
+
+.new-tag.active::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -25rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background: currentColor;
+  box-shadow: 0 0 0 10rpx rgba(255, 255, 255, 0.84);
+  transform: translateX(-50%);
+}
+
 .new-tag.purple {
   border-color: rgba(107, 104, 255, 0.65);
   background: rgba(107, 104, 255, 0.06);
@@ -228,22 +246,58 @@
 }
 
 .new-tag.active {
-  box-shadow: 0 10rpx 26rpx rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14rpx 30rpx rgba(0, 0, 0, 0.10);
 }
 
-.divider {
-  height: 1rpx;
-  background: rgba(37, 48, 68, 0.08);
-  margin: 20rpx 0;
+.dialog {
+  position: relative;
+  margin-top: 22rpx;
+  padding: 24rpx 24rpx 26rpx;
+  border-radius: 22rpx;
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+.dialog.purple {
+  color: #5A56FF;
+  border-color: rgba(107, 104, 255, 0.16);
+  background: linear-gradient(180deg, rgba(107, 104, 255, 0.08), rgba(255, 255, 255, 0.92));
+}
+
+.dialog.yellow {
+  color: #C97A00;
+  border-color: rgba(245, 166, 35, 0.18);
+  background: linear-gradient(180deg, rgba(245, 166, 35, 0.11), rgba(255, 255, 255, 0.92));
+}
+
+.dialog.green {
+  color: #07A24F;
+  border-color: rgba(7, 193, 96, 0.16);
+  background: linear-gradient(180deg, rgba(7, 193, 96, 0.09), rgba(255, 255, 255, 0.92));
+}
+
+.dialog.motion-a {
+  animation: dialogSwitchA 240ms ease both;
+}
+
+.dialog.motion-b {
+  animation: dialogSwitchB 240ms ease both;
 }
 
 .dialog-title {
+  position: relative;
+  z-index: 1;
   font-size: 30rpx;
   font-weight: 900;
   line-height: 1.3;
+  color: var(--text);
 }
 
 .dialog-desc {
+  position: relative;
+  z-index: 1;
   margin-top: 10rpx;
   font-size: 24rpx;
   line-height: 36rpx;
@@ -251,11 +305,38 @@
 }
 
 .dialog-quote {
+  position: relative;
+  z-index: 1;
   margin-top: 18rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
   font-size: 26rpx;
   line-height: 38rpx;
   color: var(--text-secondary);
   font-weight: 850;
+  background: rgba(255, 255, 255, 0.66);
+}
+
+@keyframes dialogSwitchA {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12rpx, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dialogSwitchB {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12rpx, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .behavior {

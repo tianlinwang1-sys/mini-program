@@ -12,8 +12,6 @@
       </view>
     </view>
 
-    <view class="brief-desc">今天围绕宇宙、恐龙和生活数学持续追问，科学探索热度最高。</view>
-
     <view class="summary-card">
       <view class="metric-grid">
         <view class="metric-card">
@@ -29,7 +27,8 @@
           <view class="metric-label">生活数学</view>
         </view>
       </view>
-      <view class="focus-note">
+      <view class="brief-insight">
+        <text>今天围绕宇宙、恐龙和生活数学持续追问，科学探索热度最高。</text>
         <text class="focus-label">重点关注：</text>
         <text class="focus-hot">黑洞</text>
         <text> 和 </text>
@@ -51,10 +50,13 @@
       bindchange="onTopicSlide"
       indicator-dots="{{false}}"
       circular="{{true}}"
-      duration="280"
+      duration="1200"
+      easing-function="easeInOutCubic"
+      previous-margin="18rpx"
+      next-margin="18rpx"
     >
       <swiper-item wx:for="{{topics}}" wx:for-index="topicIndex" wx:key="title">
-        <view class="topic-card">
+        <view class="topic-card {{topicIndex == activeTopicIndex ? 'is-active' : 'is-resting'}}">
           <view class="topic-top tone-{{item.tone}}">
             <view class="topic-index">{{topicIndex + 1}} / {{topics.length}}</view>
             <view class="topic-title">{{item.title}}</view>

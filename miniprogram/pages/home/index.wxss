@@ -68,10 +68,10 @@
   height: 70rpx;
 }
 
-.brief-desc {
-  margin-top: 26rpx;
+.brief-insight {
+  margin-top: 22rpx;
   font-size: 26rpx;
-  line-height: 38rpx;
+  line-height: 40rpx;
   color: #5E6D86;
   font-weight: 750;
 }
@@ -116,19 +116,8 @@
   font-weight: 850;
 }
 
-.focus-note {
-  margin-top: 24rpx;
-  padding: 18rpx 22rpx;
-  border-radius: 18rpx;
-  border: 1rpx solid rgba(50, 207, 136, 0.28);
-  background: rgba(228, 249, 245, 0.80);
-  color: #5E6D86;
-  font-size: 24rpx;
-  line-height: 38rpx;
-  font-weight: 750;
-}
-
 .focus-label {
+  margin-left: 10rpx;
   color: #5D6B82;
   font-weight: 900;
 }
@@ -211,13 +200,14 @@
 }
 
 .topic-swiper {
-  height: 466rpx;
-  margin: 0;
+  height: 488rpx;
+  margin: 0 -18rpx;
 }
 
 .topic-card {
+  position: relative;
   height: 442rpx;
-  margin: 0;
+  margin: 0 6rpx;
   border-radius: 28rpx;
   background: #fff;
   box-shadow: 0 22rpx 62rpx rgba(46, 65, 86, 0.09);
@@ -225,6 +215,54 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  opacity: 0.72;
+  transform: scale(0.94) translateY(12rpx);
+  transition: transform 1200ms cubic-bezier(0.19, 1, 0.22, 1), opacity 1200ms ease, box-shadow 1200ms ease;
+}
+
+.topic-card::before {
+  content: "";
+  position: absolute;
+  top: -72rpx;
+  left: -170rpx;
+  z-index: 4;
+  width: 170rpx;
+  height: 620rpx;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.20) 35%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0.18) 65%, transparent 100%);
+  opacity: 0;
+  transform: rotate(18deg);
+}
+
+.topic-card.is-active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  box-shadow: 0 30rpx 76rpx rgba(32, 61, 91, 0.16);
+}
+
+.topic-card.is-active::before {
+  animation: topicLightSweep 1180ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.topic-card.is-active .topic-top {
+  animation: topicTopBloom 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.topic-card.is-active .topic-title,
+.topic-card.is-active .topic-index,
+.topic-card.is-active .topic-art {
+  animation: topicFloatIn 900ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.topic-card.is-active .question-item {
+  animation: questionLift 720ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.topic-card.is-active .question-item:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.topic-card.is-active .question-item:nth-child(3) {
+  animation-delay: 140ms;
 }
 
 .topic-top {
@@ -385,11 +423,60 @@
   height: 12rpx;
   border-radius: 999rpx;
   background: rgba(0, 0, 0, 0.12);
+  transition: width 700ms cubic-bezier(0.19, 1, 0.22, 1), background 700ms ease;
 }
 
 .topic-dot.active {
   width: 34rpx;
   background: #19C776;
+}
+
+@keyframes topicLightSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(0) rotate(18deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(900rpx) rotate(18deg);
+  }
+}
+
+@keyframes topicTopBloom {
+  0% {
+    transform: scale(0.985);
+  }
+  58% {
+    transform: scale(1.018);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes topicFloatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18rpx) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes questionLift {
+  0% {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .topic-actions {

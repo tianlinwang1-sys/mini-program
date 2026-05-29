@@ -12,28 +12,90 @@
           </view>
           <view class="my-sub">{{user.subtitle}}</view>
         </view>
-        <button class="my-login-btn" size="mini" plain="{{true}}" bindtap="onGetProfile">
-          {{ user.isAuthed ? '刷新' : '获取头像昵称' }}
+        <button class="my-login-btn" size="mini" plain="{{true}}" loading="{{isLoggingIn}}" bindtap="onWechatLogin">
+          {{ user.isAuthed ? '重登' : '登录' }}
         </button>
       </view>
     </view>
 
     <view class="my-content">
+      <view class="card auth-card">
+        <view class="cell">
+          <view class="cell-left">
+            <text class="cell-ico login-ico">✓</text>
+            <view class="cell-main">
+              <text class="cell-title">微信登录</text>
+              <text class="cell-desc">{{authStatusText}}</text>
+            </view>
+          </view>
+          <button class="cell-action" size="mini" plain="{{true}}" loading="{{isLoggingIn}}" bindtap="onWechatLogin">
+            {{ user.isAuthed ? '刷新' : '授权' }}
+          </button>
+        </view>
+        <view class="cell">
+          <view class="cell-left">
+            <text class="cell-ico profile-ico">人</text>
+            <view class="cell-main">
+              <text class="cell-title">头像昵称</text>
+              <text class="cell-desc">{{user.hasProfile ? user.nickName : '未同步资料'}}</text>
+            </view>
+          </view>
+          <button class="cell-action" size="mini" plain="{{true}}" loading="{{isSyncingProfile}}" bindtap="onGetProfile">
+            {{ user.hasProfile ? '更新' : '授权' }}
+          </button>
+        </view>
+        <view class="cell">
+          <view class="cell-left">
+            <text class="cell-ico phone-ico">☎</text>
+            <view class="cell-main">
+              <text class="cell-title">手机号</text>
+              <text class="cell-desc">{{user.phoneText}}</text>
+            </view>
+          </view>
+          <button
+            class="cell-action"
+            size="mini"
+            plain="{{true}}"
+            loading="{{isSyncingPhone}}"
+            open-type="getPhoneNumber"
+            bindgetphonenumber="onGetPhoneNumber"
+          >
+            {{ user.hasPhone ? '更新' : '授权' }}
+          </button>
+        </view>
+      </view>
+
       <view class="card menu-card">
         <navigator class="cell nav-cell" url="/pages/devices/index" hover-class="none">
           <view class="cell-left">
             <text class="cell-ico device-ico">□</text>
-            <text class="cell-title">设备</text>
+            <view class="cell-main">
+              <text class="cell-title">设备</text>
+              <text class="cell-desc">查看已授权设备与同步状态</text>
+            </view>
           </view>
           <text class="arrow">›</text>
         </navigator>
         <navigator class="cell nav-cell" url="/pages/settings/index" hover-class="none">
           <view class="cell-left">
             <text class="cell-ico setting-ico">⚙</text>
-            <text class="cell-title">设置</text>
+            <view class="cell-main">
+              <text class="cell-title">设置</text>
+              <text class="cell-desc">通知、资料与偏好</text>
+            </view>
           </view>
           <text class="arrow">›</text>
         </navigator>
+        <view class="cell nav-cell" bindtap="onLogout">
+          <view class="cell-left">
+            <text class="cell-ico logout-ico">×</text>
+            <view class="cell-main">
+              <text class="cell-title">退出登录</text>
+              <text class="cell-desc">清除本机保存的微信登录态</text>
+            </view>
+          </view>
+          <text class="arrow">›</text>
+        </view>
       </view>
     </view>
   </view>

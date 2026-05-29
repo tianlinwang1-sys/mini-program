@@ -115,6 +115,12 @@
   box-shadow: 0 22rpx 58rpx rgba(47, 67, 87, 0.08);
 }
 
+.auth-card {
+  margin-bottom: 20rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 22rpx 58rpx rgba(47, 67, 87, 0.08);
+}
+
 .nav-cell {
   width: auto;
 }
@@ -124,6 +130,12 @@
   align-items: center;
   gap: 18rpx;
   min-width: 0;
+}
+
+.cell-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .cell-ico {
@@ -149,10 +161,42 @@
   background: rgba(75, 141, 255, 0.13);
 }
 
+.login-ico {
+  color: #07C160;
+  background: rgba(7, 193, 96, 0.14);
+}
+
+.profile-ico {
+  color: #7C5CFF;
+  background: rgba(124, 92, 255, 0.12);
+}
+
+.phone-ico {
+  color: #FF8A2A;
+  background: rgba(255, 138, 42, 0.14);
+}
+
+.logout-ico {
+  color: #FA5151;
+  background: rgba(250, 81, 81, 0.12);
+}
+
 .cell-title {
   color: #253044;
   font-size: 30rpx;
+  line-height: 40rpx;
   font-weight: 900;
+}
+
+.cell-desc {
+  margin-top: 4rpx;
+  color: #8996AA;
+  font-size: 23rpx;
+  line-height: 32rpx;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .arrow {
@@ -160,4 +204,16 @@
   line-height: 40rpx;
   color: #93A0B3;
   font-weight: 900;
+}
+
+.cell-action {
+  flex: 0 0 auto;
+  margin-left: 18rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid rgba(37, 48, 68, 0.24);
+  color: #253044;
+  background: rgba(255, 255, 255, 0.88);
+  font-size: 24rpx;
+  font-weight: 900;
+  min-width: 116rpx;
 }

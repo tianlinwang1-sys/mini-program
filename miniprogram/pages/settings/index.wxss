@@ -1,1 +1,97 @@
+.settings-page {
+  min-height: 100vh;
+  padding: 40rpx 32rpx 52rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #F7FFFB 0%, #F7F8FA 64%, #FFFFFF 100%);
+}
 
+.settings-header {
+  padding: 26rpx 4rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.settings-title {
+  color: #253044;
+  font-size: 44rpx;
+  line-height: 56rpx;
+  font-weight: 900;
+}
+
+.settings-subtitle {
+  color: #7B8797;
+  font-size: 25rpx;
+  line-height: 36rpx;
+  font-weight: 700;
+}
+
+.card {
+  margin-bottom: 22rpx;
+  padding: 4rpx 0;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 20rpx 54rpx rgba(47, 67, 87, 0.08);
+  overflow: hidden;
+}
+
+.section-title {
+  padding: 24rpx 28rpx 10rpx;
+  color: #07A85A;
+  font-size: 24rpx;
+  line-height: 32rpx;
+  font-weight: 900;
+}
+
+.cell {
+  min-height: 104rpx;
+  padding: 22rpx 28rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.cell + .cell {
+  border-top: 1rpx solid rgba(226, 232, 240, 0.88);
+}
+
+.cell-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cell-title {
+  color: #253044;
+  font-size: 30rpx;
+  line-height: 40rpx;
+  font-weight: 900;
+}
+
+.cell-desc {
+  margin-top: 5rpx;
+  color: #8996AA;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.cell-action {
+  flex: 0 0 auto;
+  min-width: 112rpx;
+  margin-left: 0;
+  border-radius: 999rpx;
+  border: 2rpx solid rgba(37, 48, 68, 0.24);
+  color: #253044;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.danger-action {
+  color: #FA5151;
+  border-color: rgba(250, 81, 81, 0.28);
+}
